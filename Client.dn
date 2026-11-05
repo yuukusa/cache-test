@@ -5,7 +5,6 @@ const char MRU_TEST2[] = "mru_test2"
 const char RAN_TEST[] = "ran_test"
 const char LRU_TEST[] = "lru_test"
 const char ZIPFIAN[] = "zipfian"
-const char ALTERNATOR[] = "alt"
 
 const int MAX_SIZE = 10
 component provides App requires io.Output out, io.Input in, net.http.HTTPRequest req,
@@ -43,8 +42,6 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 			mru2_test(default_rounds)
 		} else if (cmd == ZIPFIAN) {
 			zipfian_test(default_rounds)
-		} else if (cmd == ALTERNATOR) {
-			alternate()
 		} else {
 			out.println("ERROR!")
 		}
@@ -58,8 +55,8 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		printResp(req.get("http://localhost:8080/?method=GET&item=21", null))
     }
 
-	void ran_test(int rounds) {
-		int j = MAX_SIZE
+	void fifo_test(int rounds) {
+		int j = 15
 		//while(1) {
 		for (int r = 0; r < rounds; r++) {
 			for (int i = 0; i < MAX_SIZE/2; i++) {
@@ -78,7 +75,7 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		for (int r = 0; r < rounds; r++) {
 			printResp(req.get("http://localhost:8080/?method=GET&item=$j", null))
 			printResp(req.get("http://localhost:8080/?method=GET&item=$j", null))
-			j = j % (MAX_SIZE + 1) + 1
+			j = j % (18 + 1) + 1
 			//timer.sleep(0.01)
 		}
 	}
@@ -108,13 +105,11 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 			if (ohw_counter > 1000) {
 				ohw_counter = 8
 			}
-			//timer.sleep(0.01)
     	}
 	}
 
 	void mru2_test(int rounds) {
-		int CACHE_SIZE = MAX_SIZE
-		int WORKING_SET = CACHE_SIZE + 2
+		int WORKING_SET = 17
 		//while(1) {
 		for (int r = 0; r < rounds; r++) {
 			for (int i = 1; i <= WORKING_SET; i++) {
@@ -124,8 +119,8 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		}
 	}
 
-	void fifo_test(int rounds) {
-		int j = MAX_SIZE
+	void ran_test(int rounds) {
+		int j = 15
 		//while(1) {
 		for (int r = 0; r < rounds; r++) {
 			for (int i = 0; i < MAX_SIZE; i++) {
@@ -133,7 +128,7 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 				//timer.sleep(0.01)
 			}
 			printResp(req.get("http://localhost:8080/?method=GET&item=$j", null))
-			timer.sleep(0.01)
+			//timer.sleep(0.01)
 			j = j + 1
 			//printResp(req.get("http://localhost:8080/?method=PRINT&item=0", null))
 			//timer.sleep(0.01)
@@ -142,8 +137,8 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 
 	void zipfian_test(int rounds) {
 		// setup
-		int num_items = 30
-		dec s = 1.0
+		int num_items = 200
+		dec s = 1.5
 		dec weights[] = new dec [num_items]
 		dec sum_weights = 0.0	
 		for (int i = 0; i < num_items; i++) { // pre-calculate weights
@@ -153,7 +148,7 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		for (int i = 0; i < num_items; i++)
 			weights[i] /= sum_weights
 		// pre-fill requests' array, each item in quantity proportional to weight
-		int num_samples = 10000
+		int num_samples = 1000
 		int distribution[] = new int [num_samples]
 		int index = 0
 		int tickets = 0
@@ -190,40 +185,6 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		return sequence
 	}
 
-	void alternate() {
-		int sequence
-
-		mru_test(10000)
-		lru_test(10000)
-		
-		/*
-		while(1) {
-			
-			sequence = random.getInt(5)
-			if (sequence == 0) {
-				out.println("RANDOM")
-				timer.sleep(500)
-				ran_test(100)
-			} else if (sequence == 1) {
-				out.println("MRU")
-				timer.sleep(500)
-				mru_test(100)
-			} else if (sequence == 2) {
-				out.println("MRU2")
-				timer.sleep(500)
-				mru2_test(100)
-			} else if (sequence == 3) {
-				out.println("LRU")
-				timer.sleep(500)
-				lru_test(100)
-			} else if (sequence == 4) {
-				out.println("ZIPFIAN")
-				timer.sleep(500)
-				zipfian_test(1)
-			}
-		}*/
-	}
-
 	void print_stats(int distribution[], int num_items, int length) { // zipfian distribution test
 		int count[] = new int [num_items]
 		for (int i = 0; i < length; i++) {
@@ -247,7 +208,6 @@ component provides App requires io.Output out, io.Input in, net.http.HTTPRequest
 		out.println("$(LRU_TEST)")
 		out.println("$(RAN_TEST)")
 		out.println("$(ZIPFIAN)")
-		out.println("$(ALTERNATOR) \t Sequência alternada.")
 		printResp(req.get("http://localhost:8080/?method=CLEAR&item=0", null))
     	char cmd[]
 		while (1) {

@@ -167,60 +167,61 @@ Resultados:
 0.0
 
 # RANDOM
+cmd> test 3
 Teste de um único componente:
 ---
-Hits: 197
-Misses: 141
-Total: 338
-Hit Rate: 0.5828402366863905325
+Hits: 967
+Misses: 758
+Total: 1725
+Hit Rate: 0.5605797101449275362
 ---
-Hits: 182
-Misses: 160
-Total: 342
-Hit Rate: 0.5321637426900584795
+Hits: 921
+Misses: 778
+Total: 1699
+Hit Rate: 0.5420835785756327251
 ---
-Hits: 205
-Misses: 140
-Total: 345
-Hit Rate: 0.5942028985507246376
+Hits: 1026
+Misses: 693
+Total: 1719
+Hit Rate: 0.5968586387434554973
 ---
-Hits: 220
-Misses: 143
-Total: 363
-Hit Rate: 0.6060606060606060606
+Hits: 1036
+Misses: 719
+Total: 1755
+Hit Rate: 0.5903133903133903133
 ---
-Hits: 197
-Misses: 161
-Total: 358
-Hit Rate: 0.5502793296089385474
+Hits: 986
+Misses: 760
+Total: 1746
+Hit Rate: 0.5647193585337915234
 ---
-Hits: 201
-Misses: 140
-Total: 341
-Hit Rate: 0.5894428152492668621
+Hits: 977
+Misses: 766
+Total: 1743
+Hit Rate: 0.5605278255880665519
 ---
-Hits: 217
-Misses: 135
-Total: 352
-Hit Rate: 0.6164772727272727272
+Hits: 948
+Misses: 743
+Total: 1691
+Hit Rate: 0.5606150206978119455
 ---
-Hits: 190
-Misses: 174
-Total: 364
-Hit Rate: 0.521978021978021978
+Hits: 887
+Misses: 720
+Total: 1607
+Hit Rate: 0.5519601742377100186
 ---
-Hits: 209
-Misses: 147
-Total: 356
-Hit Rate: 0.5870786516853932584
+Hits: 953
+Misses: 769
+Total: 1722
+Hit Rate: 0.5534262485481997677
 ---
-Hits: 191
-Misses: 149
-Total: 340
-Hit Rate: 0.5617647058823529411
+Hits: 900
+Misses: 727
+Total: 1627
+Hit Rate: 0.5531653349723417332
 ---
 Resultados:
-0.5741640468705344384
+0.5636374310203123165
 
 # FINAL
 fifo 0.0

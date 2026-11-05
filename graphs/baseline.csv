@@ -1,0 +1,7 @@
+base tests:
+10 rounds each arm
+5000ms windows
+
+bandits:
+120 round each arm
+2000ms windows

@@ -1,0 +1,229 @@
+cmd> test 0
+Teste de um único componente:
+---
+Hits: 1372
+Misses: 431
+Total: 1803
+Hit Rate: 0.7609539656128674431
+---
+Hits: 1314
+Misses: 412
+Total: 1726
+Hit Rate: 0.7612977983777520278
+---
+Hits: 1297
+Misses: 404
+Total: 1701
+Hit Rate: 0.7624926513815402704
+---
+Hits: 1299
+Misses: 428
+Total: 1727
+Hit Rate: 0.7521713954834973943
+---
+Hits: 1274
+Misses: 445
+Total: 1719
+Hit Rate: 0.7411285631180919139
+---
+Hits: 1297
+Misses: 398
+Total: 1695
+Hit Rate: 0.765191740412979351
+---
+Hits: 1248
+Misses: 427
+Total: 1675
+Hit Rate: 0.7450746268656716417
+---
+Hits: 1295
+Misses: 426
+Total: 1721
+Hit Rate: 0.7524694944799535153
+---
+Hits: 1342
+Misses: 409
+Total: 1751
+Hit Rate: 0.7664191890348372358
+---
+Hits: 1263
+Misses: 400
+Total: 1663
+Hit Rate: 0.75947083583884546
+---
+Resultados:
+0.7567079913858331878
+########################################
+cmd> test 1
+Teste de um único componente:
+---
+Hits: 1436
+Misses: 326
+Total: 1762
+Hit Rate: 0.8149829738933030646
+---
+Hits: 1380
+Misses: 301
+Total: 1681
+Hit Rate: 0.8209399167162403331
+---
+Hits: 1411
+Misses: 313
+Total: 1724
+Hit Rate: 0.818445475638051044
+---
+Hits: 1405
+Misses: 331
+Total: 1736
+Hit Rate: 0.8093317972350230414
+---
+Hits: 1378
+Misses: 335
+Total: 1713
+Hit Rate: 0.8044366608289550496
+---
+Hits: 1387
+Misses: 316
+Total: 1703
+Hit Rate: 0.8144450968878449794
+---
+Hits: 1391
+Misses: 334
+Total: 1725
+Hit Rate: 0.8063768115942028985
+---
+Hits: 1415
+Misses: 340
+Total: 1755
+Hit Rate: 0.8062678062678062678
+---
+Hits: 1410
+Misses: 305
+Total: 1715
+Hit Rate: 0.8221574344023323615
+---
+Hits: 1386
+Misses: 327
+Total: 1713
+Hit Rate: 0.8091068301225919439
+---
+Resultados:
+0.8126197248505253381
+###############################
+cmd> test 2
+Teste de um único componente:
+---
+Hits: 693
+Misses: 1020
+Total: 1713
+Hit Rate: 0.4045534150612959719
+---
+Hits: 655
+Misses: 1022
+Total: 1677
+Hit Rate: 0.3905784138342277877
+---
+Hits: 611
+Misses: 1042
+Total: 1653
+Hit Rate: 0.369630973986690865
+---
+Hits: 626
+Misses: 1015
+Total: 1641
+Hit Rate: 0.3814747105423522242
+---
+Hits: 662
+Misses: 1013
+Total: 1675
+Hit Rate: 0.3952238805970149253
+---
+Hits: 716
+Misses: 956
+Total: 1672
+Hit Rate: 0.4282296650717703349
+---
+Hits: 616
+Misses: 946
+Total: 1562
+Hit Rate: 0.3943661971830985915
+---
+Hits: 668
+Misses: 1024
+Total: 1692
+Hit Rate: 0.3947990543735224586
+---
+Hits: 668
+Misses: 1017
+Total: 1685
+Hit Rate: 0.3964391691394658753
+---
+Hits: 609
+Misses: 1079
+Total: 1688
+Hit Rate: 0.3607819905213270142
+---
+Resultados:
+0.391643654700444231
+
+###############################
+cmd> test 3
+Teste de um único componente:
+---
+Hits: 1387
+Misses: 412
+Total: 1799
+Hit Rate: 0.7709838799332962757
+---
+Hits: 1270
+Misses: 417
+Total: 1687
+Hit Rate: 0.7528156490812092471
+---
+Hits: 1297
+Misses: 405
+Total: 1702
+Hit Rate: 0.762044653349001175
+---
+Hits: 1227
+Misses: 428
+Total: 1655
+Hit Rate: 0.7413897280966767371
+---
+Hits: 1251
+Misses: 411
+Total: 1662
+Hit Rate: 0.7527075812274368231
+---
+Hits: 1283
+Misses: 393
+Total: 1676
+Hit Rate: 0.765513126491646778
+---
+Hits: 1256
+Misses: 465
+Total: 1721
+Hit Rate: 0.7298082510168506682
+---
+Hits: 1326
+Misses: 412
+Total: 1738
+Hit Rate: 0.7629459148446490218
+---
+Hits: 1260
+Misses: 408
+Total: 1668
+Hit Rate: 0.75539568345323741
+---
+Hits: 1291
+Misses: 446
+Total: 1737
+Hit Rate: 0.7432354634427173287
+---
+Resultados:
+0.7537694338515693751
+
+fifo 0.7567079913858331878
+lru  0.8126197248505253381
+mru  0.391643654700444231
+rr   0.7537694338515693751
