@@ -29,10 +29,13 @@ ALGOS = ["linucb", "ucb1"]
 
 # Transition pairs: (suffix, human-readable label)
 TRANSITIONS = [
-    ("zipfian-lru",  "Zipfian -> LRU"),
-    ("mru2-lru",     "MRU2 -> LRU"),
-    ("mru2-zipfian2","MRU2 -> Zipfian s=1.5"),
+    ("zipfian-lru",   "Zipfian -> LRU"),
+    ("mru2-lru",      "MRU2 -> LRU"),
+    ("mru2-zipfian2", "MRU2 -> Zipfian s=1.5"),
 ]
+
+# Round at which the workload switches
+SWITCH_ROUND = 120
 
 
 def main():
@@ -43,6 +46,8 @@ def main():
 
     for suffix, label in TRANSITIONS:
         plt.figure(figsize=(10, 6))
+
+        # Plot each algorithm's cumulative mean
         for algo in ALGOS:
             path = os.path.join(trans_dir, f"{algo}-{suffix}.txt")
             if not os.path.exists(path):
@@ -52,10 +57,43 @@ def main():
             x = list(range(1, len(y) + 1))
             plt.plot(x, y, label=algo, linewidth=1.5)
 
+        # Mark the workload switch
+        first, second = label.split(" -> ")
+        plt.axvline(
+            SWITCH_ROUND,
+            color="black",
+            linestyle="--",
+            linewidth=1.2,
+            alpha=0.8,
+            label=f"Workload switch (round {SWITCH_ROUND})",
+        )
+        # Annotate which workload is active on each side
+        ymin, ymax = plt.ylim()
+        plt.text(
+            SWITCH_ROUND / 2,
+            ymax * 0.98,
+            first,
+            ha="center",
+            va="top",
+            fontsize=10,
+            style="italic",
+            color="dimgray",
+        )
+        plt.text(
+            SWITCH_ROUND + (plt.xlim()[1] - SWITCH_ROUND) / 2,
+            ymax * 0.98,
+            second,
+            ha="center",
+            va="top",
+            fontsize=10,
+            style="italic",
+            color="dimgray",
+        )
+
         plt.xlabel("Number of requests")
         plt.ylabel("Mean accumulated reward")
         plt.title(f"Cumulative mean reward — transition: {label}")
-        plt.legend()
+        plt.legend(loc="lower right")
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
         out = os.path.join(out_dir, f"transition_{suffix}.png")
