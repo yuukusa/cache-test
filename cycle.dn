@@ -78,7 +78,7 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 			dec averages[] = new dec [k]
 			for (int i = 0; i < k; i++)
 				averages[i] = 0x3f3f3f3f
-			int rounds = 120
+			int rounds = 240
 			dec results[] = new dec [2]
 			int chosen_arm
 			// logging arrays
@@ -86,8 +86,12 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 			dec mean_acc_rewards[] = new dec [rounds]
 			dec mean_acc = 0.0
 			dec hit_rate
+			char toPrint[]
 			out.println("Iniciando teste greedy...")
 			for(int i = 0; i < rounds; i++) {
+				out.println("Round $(i)")
+				if (i == (rounds + 1) / 2)
+					toPrint = in.readln()
 				chosen_arm = max(averages, k)
 				results = collectMetrics(chosen_arm)
 				hit_rate = results[0] / (results[0] + results[1])
@@ -100,7 +104,6 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
    				averages[chosen_arm] = total_rewards[chosen_arm] / pull_count[chosen_arm]
 			}
 			// print results
-			char toPrint[]
 			out.println("Pull counts:")
 			for (int i = 0; i < k; i++) {
 				toPrint = iu.makeString(pull_count[i])
@@ -186,7 +189,7 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 			dec total_rewards[] = new dec [k]
 			for (int i = 0; i < k; i++)
             	total_rewards[i] = 0.0
-			int rounds = 120
+			int rounds = 240
 			dec mean_rewards[] = new dec [rounds]
 			dec mean_acc = 0
 			dec mean_acc_rewards[] = new dec [rounds]
@@ -199,8 +202,8 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 			char toPrint[]
 			for (int i = 1; i < rounds + 1; i++) {
 				out.println("Round $(i)")
-				//if (i == (rounds+1)/4 || i == 2*(rounds+1)/4 || i == 3*(rounds+1)/4)//if (i == (rounds + 1) / 2)
-					//toPrint = in.readln()
+				if (i == (rounds + 1) / 2)
+					toPrint = in.readln()
 				// update ucb values
 				decround = i
 				for (int arms = 0; arms < k; arms++) {
@@ -238,7 +241,7 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 			}
 		} else if (cmd == LINUCB) {
 			// setup
-			int rounds = 120//400
+			int rounds = 240//400
 			int n_features = 3
 			int k = configs.arrayLength // number of components
 			int chosen_arm = 0 // default: MRU
@@ -543,7 +546,7 @@ component provides App requires pal.control.RestAPI, io.Output out, data.IntUtil
 		dec misses = 0
 		int test = 0
 		dec results[] = new dec[](0.0,0.0)
-		timer.sleep(5000)
+		timer.sleep(1000)
 		pData = restAPI.getPerception()
 		for (int j = 0; j < pData.metrics.arrayLength; j++) {
 			if (pData.metrics[j].name == "hits") {
